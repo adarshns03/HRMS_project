@@ -1,0 +1,109 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Admin Dashboard</h1>
+        <small class="text-muted">System Overview</small>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Feedback -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-primary">
+                    <div class="inner">
+                        <h3>@(ViewBag.TotalFeedback ?? 0)</h3>
+                        <p>Total Feedback</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-comments"></i></div>
+                    <a href="@Url.Action("FeedbackList","Admin")" class="small-box-footer">
+                        View Feedback <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Leave Requests -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-warning">
+                    <div class="inner">
+                        <h3>@(ViewBag.TotalLeaveRequests ?? 0)</h3>
+                        <p>Leave Requests</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+                    <a href="@Url.Action("LeaveRequests","Admin")" class="small-box-footer">
+                        View Requests <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Registered Users -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-danger">
+                    <div class="inner">
+                        <h3>@(ViewBag.TotalUsers ?? 0)</h3>
+                        <p>Registered Users</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <a href="@Url.Action("RegisteredUsers","Admin")" class="small-box-footer">
+                        View Users <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Attendance -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3>@(ViewBag.TotalAttendance ?? 0)</h3>
+                        <p>Attendance Records</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-user-check"></i></div>
+                    <a href="@Url.Action("AttendanceRecords","Admin")" class="small-box-footer">
+                        View Attendance <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- shift assignment -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3><i class="fas fa-user-clock"></i></h3>
+                        <p>Shift Assignment</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <a href="@Url.Action("ShiftAssignment","Admin")" class="small-box-footer">
+                        Assign Shifts <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- shift approval -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-warning">
+                    <div class="inner">
+                        <h3>@(ViewBag.PendingShiftRequests ?? 0)</h3>
+                        <p>Pending Shift Requests</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <a href="@Url.Action("ShiftApproval","Admin")" class="small-box-footer">
+                        View Requests <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>

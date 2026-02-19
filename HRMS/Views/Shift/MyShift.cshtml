@@ -1,0 +1,91 @@
+﻿@model IEnumerable<HRMS.Models.ShiftChangeRequest>
+@{
+    ViewBag.Title = "My Shift";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+
+    var shift = ViewBag.Shift as HRMS.Models.EmployeeShift;
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>My Shift</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <a href="@Url.Action("RequestShift", "Shift")" class="btn btn-primary">
+                    <i class="fas fa-exchange-alt"></i> Request Shift Change
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="content">
+
+    <!-- Current Shift -->
+    <div class="card card-info">
+        <div class="card-header">
+            <h3 class="card-title">Current Assigned Shift</h3>
+        </div>
+        <div class="card-body">
+
+            @if (shift != null)
+            {
+                <h4><b>@shift.ShiftName</b></h4>
+                <p>@shift.ShiftStart - @shift.ShiftEnd</p>
+            }
+            else
+            {
+                <p>No shift assigned</p>
+            }
+
+        </div>
+    </div>
+
+    <!-- Shift Request Status -->
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Shift Change Requests</h3>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Requested Shift</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.RequestedDate.ToShortDateString()</td>
+                            <td>@item.RequestedShift</td>
+                            <td>
+                                @if (item.Status == "Approved")
+                                {
+                                    <span class="badge badge-success">Approved</span>
+                                }
+                                else if (item.Status == "Rejected")
+                                {
+                                    <span class="badge badge-danger">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-warning">Pending</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>

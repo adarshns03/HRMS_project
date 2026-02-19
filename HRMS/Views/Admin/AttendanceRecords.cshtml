@@ -1,0 +1,94 @@
+﻿@model List<HRMS.Models.Attendance>
+
+@{
+    ViewBag.Title = "Attendance Records";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+    DateTime? filterDate = ViewBag.FilterDate as DateTime?;
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Attendance Records</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        <div class="card card-info">
+            <div class="card-header">
+                <h3 class="card-title">Attendance List</h3>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Filter -->
+                <form method="get" class="form-inline mb-3">
+                    <label class="mr-2">Filter by date:</label>
+                    <input type="date" name="filterDate"
+                           value="@(filterDate != null ? filterDate.Value.ToString("yyyy-MM-dd") : "")"
+                           class="form-control mr-2" />
+                    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+                    <a href="@Url.Action("AttendanceRecords","Admin")"
+                       class="btn btn-secondary btn-sm ml-2">Clear</a>
+                </form>
+
+                <table class="table table-bordered table-hover">
+                    <thead class="bg-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Email</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th style="width:120px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model == null || Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center">No records found</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int i = 1;
+                            foreach (var a in Model)
+                            {
+                                <tr>
+                                    <td>@i</td>
+                                    <td>@a.Email</td>
+                                    <td>
+                                        @(a.AttendanceDate != null
+                                            ? a.AttendanceDate.Value.ToString("dd MMM yyyy")
+                                            : "-")
+                                    </td>
+                                    <td>@a.Status</td>
+                                    <td class="text-center">
+                                        @using (Html.BeginForm("DeleteAttendance", "Admin", FormMethod.Post))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            @Html.Hidden("id", a.Id)
+                                            <button class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Delete this record?');">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                                i++;
+                            }
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</section>

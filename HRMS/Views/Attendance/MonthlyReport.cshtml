@@ -1,0 +1,152 @@
+﻿@model IEnumerable<HRMS.Models.Attendance>
+
+@{
+    ViewBag.Title = "Monthly Attendance Report";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<!-- Content Header -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Monthly Attendance Report</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+
+        <!-- Filter Card -->
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">Filter by Month</h3>
+            </div>
+
+            <div class="card-body">
+                <form method="get">
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+                            <label>Month</label>
+                            <select name="month" class="form-control">
+                                @for (int i = 1; i <= 12; i++)
+                                {
+                                    <option value="@i" @(ViewBag.Month == i ? "selected" : "")>
+                                        @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Year</label>
+                            <select name="year" class="form-control">
+                                @for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year; y++)
+                                {
+                                    <option value="@y" @(ViewBag.Year == y ? "selected" : "")>@y</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-3" style="margin-top:32px;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Summary Boxes -->
+        <div class="row">
+
+            <div class="col-md-4">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3>@Model.Count()</h3>
+                        <p>Total Days</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="small-box bg-success">
+                    <div class="inner">
+                        <h3>@Model.Count(x => x.Status == "Present")</h3>
+                        <p>Present</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="small-box bg-danger">
+                    <div class="inner">
+                        <h3>@Model.Count(x => x.Status == "Absent")</h3>
+                        <p>Absent</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Attendance Details</h3>
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @(item.AttendanceDate.HasValue
+                                        ? item.AttendanceDate.Value.ToString("dd-MM-yyyy")
+                                        : "")
+                                </td>
+                                <td>
+                                    @if (item.Status == "Present")
+                                    {
+                                        <span class="badge badge-success">Present</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger">Absent</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>

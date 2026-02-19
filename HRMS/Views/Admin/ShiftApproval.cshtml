@@ -1,0 +1,96 @@
+﻿@model IEnumerable<HRMS.Models.ShiftChangeRequest>
+@{
+    ViewBag.Title = "Shift Approval";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<section class="content">
+
+    <div class="card card-warning">
+        <div class="card-header">
+            <h3 class="card-title">Shift Change Requests</h3>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Date</th>
+                        <th>Requested Shift</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        string rowClass = "";
+
+                        if (item.Status == "Approved")
+                        {
+                            rowClass = "table-success";
+                        }
+                        else if (item.Status == "Rejected")
+                        {
+                            rowClass = "table-danger";
+                        }
+                        else
+                        {
+                            rowClass = "table-warning";
+                        }
+
+                        <tr class="@rowClass">
+                            <td>@item.Email</td>
+                            <td>@item.RequestedDate.ToShortDateString()</td>
+                            <td>@item.RequestedShift</td>
+
+                            <td>
+                                @if (item.Status == "Approved")
+                                {
+                                    <span class="badge badge-success">Approved</span>
+                                }
+                                else if (item.Status == "Rejected")
+                                {
+                                    <span class="badge badge-danger">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-warning">Pending</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.Status == "Pending")
+                                {
+                                    <a href="@Url.Action("ApproveShift","Admin", new { id = item.Id })"
+                                       class="btn btn-success btn-sm"
+                                       onclick="return confirm('Approve this request?')">Approve</a>
+
+                                    <a href="@Url.Action("RejectShift","Admin", new { id = item.Id })"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Reject this request?')">Reject</a>
+                                }
+                                else if (item.Status == "Approved")
+                                {
+                                    <a href="@Url.Action("RejectShift","Admin", new { id = item.Id })"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Change to Rejected?')">Reject</a>
+                                }
+                                else if (item.Status == "Rejected")
+                                {
+                                    <a href="@Url.Action("ApproveShift","Admin", new { id = item.Id })"
+                                       class="btn btn-success btn-sm"
+                                       onclick="return confirm('Change to Approved?')">Approve</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</section>

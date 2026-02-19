@@ -1,0 +1,63 @@
+﻿@model HRMS.Models.ShiftChangeRequest
+@{
+    ViewBag.Title = "Request Shift Change";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Shift Management</h1>
+    </div>
+</section>
+
+<section class="content">
+
+    <!-- Current Assigned Shift -->
+    <div class="card card-info">
+        <div class="card-header">
+            <h3 class="card-title">Current Assigned Shift</h3>
+        </div>
+        <div class="card-body">
+            <h4><b>@ViewBag.ShiftName</b></h4>
+            <p>@ViewBag.ShiftTime</p>
+        </div>
+    </div>
+
+    <!-- Request Shift Change -->
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Request Shift Change</h3>
+        </div>
+
+        @using (Html.BeginForm("RequestShift", "Shift", FormMethod.Post))
+        {
+            <div class="card-body">
+
+                @if (ViewBag.Msg != null)
+                {
+                    <div class="alert alert-success">@ViewBag.Msg</div>
+                }
+
+                <div class="form-group">
+                    <label>Select Date</label>
+                    <input type="date" name="RequestedDate" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Select Shift</label>
+                    <select name="RequestedShift" class="form-control">
+                        <option>Morning</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success">Submit Request</button>
+            </div>
+        }
+    </div>
+
+</section>

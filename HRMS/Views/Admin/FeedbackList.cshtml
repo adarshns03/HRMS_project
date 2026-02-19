@@ -1,0 +1,91 @@
+﻿@model IEnumerable<HRMS.Models.EmployeeFeedback>
+
+@{
+    ViewBag.Title = "Employee Feedback";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        @TempData["success"]
+    </div>
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Employee Feedback List</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (Model == null || !Model.Any())
+                        {
+                            <div class="alert alert-info">
+                                No feedback submitted yet.
+                            </div>
+                        }
+                        else
+                        {
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Employee Name</th>
+                                        <th>Email</th>
+                                        <th>Feedback</th>
+                                        <th>Admin Reply</th>
+                                        <th style="width:120px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.EmployeeName</td>
+                                            <td>@item.EmployeeEmail</td>
+                                            <td>@item.FeedbackText</td>
+
+                                            <td>
+                                                @if (string.IsNullOrEmpty(item.AdminReply))
+                                                {
+                                                    <span class="text-muted">No reply</span>
+                                                }
+                                                else
+                                                {
+                                                    @item.AdminReply
+                                                }
+                                            </td>
+
+                                            <td>
+                                                @if (string.IsNullOrEmpty(item.AdminReply))
+                                                {
+                                                    <a href="@Url.Action("ReplyFeedback", "Admin", new { id = item.FeedbackId })"
+                                                       class="btn btn-sm btn-primary">
+                                                        Reply
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-success">Replied</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

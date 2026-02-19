@@ -1,0 +1,40 @@
+﻿@{
+    ViewBag.Title = "Add Attendance";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <h3 class="card-title">Mark Attendance</h3>
+                    </div>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="card-body text-center">
+                            <p>
+                                <strong>Email:</strong> @Session["email"]
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                @DateTime.Today.ToString("dd MMM yyyy")
+                            </p>
+
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check"></i> Mark Present
+                            </button>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

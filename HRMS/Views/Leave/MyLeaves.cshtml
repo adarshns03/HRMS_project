@@ -1,0 +1,61 @@
+﻿@model List<HRMS.Models.LeaveRequest>
+@{
+    ViewBag.Title = "My Leaves";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>My Leave Requests</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+                <thead class="bg-dark">
+                    <tr>
+                        <th>Leave Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Admin Reply</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.LeaveType</td>
+                            <td>@item.FromDate.ToShortDateString()</td>
+                            <td>@item.ToDate.ToShortDateString()</td>
+                            <td>@item.Reason</td>
+
+                            <td>
+                                @if (item.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else if (item.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">Pending</span>
+                                }
+                            </td>
+
+                            <td>@item.AdminReply</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</section>

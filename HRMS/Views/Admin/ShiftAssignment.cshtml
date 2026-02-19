@@ -1,0 +1,77 @@
+﻿@model IEnumerable<HRMS.Models.Employee>
+@{
+    ViewBag.Title = "Shift Assignment";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+
+    var shifts = ViewBag.Shifts as List<HRMS.Models.EmployeeShift>;
+}
+
+<section class="content">
+
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Assign / Edit Employee Shift</h3>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Current Shift</th>
+                    <th>Assign / Edit</th>
+                </tr>
+
+                @foreach (var emp in Model)
+                {
+                    var empShift = shifts.FirstOrDefault(x => x.Email == emp.Email);
+
+                    <tr>
+                        <td>@emp.Name</td>
+                        <td>@emp.Email</td>
+
+                        <td>
+                            @if (empShift != null)
+                            {
+                                <span class="badge badge-info">@empShift.ShiftName</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">Not Assigned</span>
+                            }
+                        </td>
+
+                        <td>
+                            @using (Html.BeginForm("AssignShift", "Admin", FormMethod.Post))
+                            {
+                                <input type="hidden" name="email" value="@emp.Email" />
+
+                                <select name="shiftName" class="form-control">
+                                    <option>Morning</option>
+                                    <option>Evening</option>
+                                    <option>Night</option>
+                                </select>
+
+                                <br />
+
+                                if (empShift == null)
+                                {
+                                    <button class="btn btn-primary btn-sm">Assign</button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-warning btn-sm">Edit</button>
+                                }
+                            }
+                        </td>
+
+                    </tr>
+                }
+
+            </table>
+
+        </div>
+    </div>
+
+</section>

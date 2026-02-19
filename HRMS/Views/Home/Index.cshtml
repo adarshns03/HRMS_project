@@ -1,0 +1,111 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>HRMS</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="@Url.Content("~/dist/vendor/bootstrap/css/bootstrap.min.css")" rel="stylesheet">
+    <link href="@Url.Content("~/dist/vendor/bootstrap-icons/bootstrap-icons.css")" rel="stylesheet">
+    <link href="@Url.Content("~/dist/vendor/aos/aos.css")" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link href="@Url.Content("~/dist/index/css/main.css")" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+    <!-- ======= Header ======= -->
+    <header id="header" class="header d-flex align-items-center sticky-top">
+        <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
+
+            <a href="#" class="logo d-flex align-items-center">
+                <h1 class="sitename">HRMS</h1>
+            </a>
+
+            <div>
+                <a href="@Url.Action("Login","Account")" class="btn btn-primary me-2">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a href="@Url.Action("Register","Account")" class="btn btn-outline-primary">
+                    <i class="bi bi-person-plus"></i> Register
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ======= Hero Section ======= -->
+    <section id="hero" class="hero section">
+
+        <div class="container">
+            <div class="row gy-4 align-items-center">
+
+                <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center"
+                     data-aos="fade-up">
+                    <h1>Elegant & Secure Application</h1>
+                    <p>Login or register to access your personalized dashboard.</p>
+
+                    <div class="d-flex">
+                        <a href="@Url.Action("Login","Account")" class="btn btn-get-started">
+                            Get Started
+                        </a>
+                        <a href="@Url.Action("Register","Account")"
+                           class="btn btn-outline-secondary ms-3">
+                            Create Account
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-1 order-lg-2 hero-img text-center"
+                     data-aos="zoom-out" data-aos-delay="100">
+                    <img src="@Url.Content("~/dist/img/index/hero-img.png")"
+                         class="img-fluid animated"
+                         alt="Hero Image">
+                </div>
+
+            </div>
+        </div>
+
+    </section><!-- /Hero -->
+    <!-- ======= Footer ======= -->
+    <footer id="footer" class="footer">
+        <div class="container text-center">
+            <p>
+                © 2026 <strong class="sitename">HRMS</strong>. All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top"
+       class="scroll-top d-flex align-items-center justify-content-center">
+        <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="@Url.Content("~/dist/vendor/bootstrap/js/bootstrap.bundle.min.js")"></script>
+    <script src="@Url.Content("~/dist/vendor/aos/aos.js")"></script>
+
+    <!-- Main JS -->
+    <script src="@Url.Content("~/dist/index/js/main.js")"></script>
+
+    <script>
+        AOS.init();
+    </script>
+
+</body>
+</html>

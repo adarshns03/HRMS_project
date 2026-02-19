@@ -1,0 +1,77 @@
+﻿@model List<HRMS.Models.LeaveRequestViewModel>
+@{
+    ViewBag.Title = "Leave Requests";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Employee Leave Requests</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card card-warning">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+                <thead class="bg-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.EmployeeName</td>
+                            <td>@item.EmployeeEmail</td>
+                            <td>@item.LeaveType</td>
+                            <td>@item.FromDate.ToShortDateString()</td>
+                            <td>@item.ToDate.ToShortDateString()</td>
+                            <td>@item.Reason</td>
+                            <td>@item.Status</td>
+
+                            <td>
+                                <form method="post" action="@Url.Action("UpdateLeaveStatus","Admin")">
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden" name="id" value="@item.Id" />
+
+                                    <input type="text"
+                                           name="reply"
+                                           class="form-control mb-1"
+                                           placeholder="Optional reply" />
+
+                                    <button type="submit"
+                                            name="status"
+                                            value="Approved"
+                                            class="btn btn-success btn-sm">
+                                        Approve
+                                    </button>
+
+                                    <button type="submit"
+                                            name="status"
+                                            value="Rejected"
+                                            class="btn btn-danger btn-sm">
+                                        Reject
+                                    </button>
+                                </form>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</section>

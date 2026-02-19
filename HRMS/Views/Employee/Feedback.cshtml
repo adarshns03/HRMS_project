@@ -1,0 +1,82 @@
+﻿@{
+    ViewBag.Title = "Employee Feedback";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+@if (Session["email"] == null)
+{
+    Response.Redirect(Url.Action("Login", "Account"));
+}
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        @TempData["success"]
+    </div>
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Employee Feedback</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        @using (Html.BeginForm("Feedback", "Employee", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <div class="form-group">
+                                <label>Your Feedback</label>
+
+                                <textarea id="feedbackText"
+                                          name="FeedbackText"
+                                          class="form-control"
+                                          rows="6"
+                                          maxlength="1000"
+                                          required></textarea>
+
+                                <small id="wordCount" class="text-muted">0 words</small>
+
+                                <small class="text-warning d-block">
+                                    Recommended: 100 – 150 words
+                                </small>
+                            </div>
+
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-paper-plane"></i>
+                                Submit Feedback
+                            </button>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const textarea = document.getElementById("feedbackText");
+        const counter = document.getElementById("wordCount");
+
+        textarea.addEventListener("input", function () {
+            let words = this.value.trim().split(/\s+/).filter(w => w.length > 0);
+            counter.innerText = words.length + " words";
+
+            if (words.length < 100 || words.length > 150) {
+                counter.classList.add("text-danger");
+            } else {
+                counter.classList.remove("text-danger");
+            }
+        });
+    });
+</script>

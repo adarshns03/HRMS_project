@@ -1,0 +1,98 @@
+﻿@model List<HRMS.Models.Login>
+
+@{
+    ViewBag.Title = "Registered Users";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Registered Users</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+
+        @if (TempData["success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                @TempData["success"]
+            </div>
+        }
+
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                @TempData["error"]
+            </div>
+        }
+
+        <div class="card card-danger">
+            <div class="card-header">
+                <h3 class="card-title">User List</h3>
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-bordered table-hover mb-0">
+                    <thead class="bg-dark text-white">
+                        <tr>
+                            <th style="width:60px;">#</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th style="width:160px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model == null || Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">No users found</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int i = 1;
+                            foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@i</td>
+                                    <td>@user.email</td>
+                                    <td>@user.role</td>
+                                    <td class="text-center">
+
+                                        @if (user.role.ToLower() != "admin")
+                                        {
+                                            using (Html.BeginForm("DeleteUser", "Admin", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("email", user.email)
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('Delete this user?');">
+                                                    <i class="fas fa-trash"></i> Delete
+                                                </button>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">
+                                                Protected
+                                            </span>
+                                        }
+
+                                    </td>
+                                </tr>
+                                i++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>

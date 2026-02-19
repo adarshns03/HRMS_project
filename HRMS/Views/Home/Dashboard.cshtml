@@ -1,0 +1,148 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/MasterLayout.cshtml";
+}
+
+@if (Session["email"] == null)
+{
+    Response.Redirect(Url.Action("Login", "Account"));
+}
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        @TempData["success"]
+    </div>
+}
+
+<!-- Content Header -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">
+                    Dashboard
+                    <small class="text-muted">
+                        Welcome, @Session["email"]
+                    </small>
+                </h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- Employee Details -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3><i class="ion ion-compose"></i></h3>
+                        <p>Enter Details</p>
+                    </div>
+                    <div class="icon">
+                        <i class="ion ion-edit"></i>
+                    </div>
+                    <a href="@Url.Action("Employee_Details", "Employee")"
+                       class="small-box-footer">
+                        Go to Form <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Attendance -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-success">
+                    <div class="inner">
+                        <h3><i class="fas fa-check-circle"></i></h3>
+                        <p>Add Attendance</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <a href="@Url.Action("Add", "Attendance")"
+                       class="small-box-footer">
+                        Mark Today <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-primary">
+                    <div class="inner">
+                        <h3><i class="fas fa-comment"></i></h3>
+                        <p>Give Feedback</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <a href="@Url.Action("Feedback", "Employee")"
+                       class="small-box-footer">
+                        Submit Feedback <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Leave Request -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-warning">
+                    <div class="inner">
+                        <h3><i class="fas fa-calendar-alt"></i></h3>
+                        <p>Request Leave</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <a href="@Url.Action("RequestLeave", "Leave")"
+                       class="small-box-footer">
+                        Apply Now <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Monthly Attendance Report -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-purple">
+                    <div class="inner">
+                        <h3><i class="fas fa-calendar-check"></i></h3>
+                        <p>Monthly Attendance</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <a href="@Url.Action("MonthlyReport", "Attendance")"
+                       class="small-box-footer">
+                        View Report <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- My Shift -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-gray">
+                    <div class="inner">
+                        <h3><i class="fas fa-user-clock"></i></h3>
+                        <p>My Shift</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <a href="@Url.Action("MyShift", "Shift")"
+                       class="small-box-footer">
+                        View Shift <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+</section>
