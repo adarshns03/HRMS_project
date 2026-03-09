@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Web.Mvc;
 using HRMS.Models;
 
@@ -49,7 +49,7 @@ namespace HRMS.Controllers
 
             db.SaveChanges();
             TempData["success"] = "Details saved successfully.";
-            return RedirectToAction("EmployeeProfile");
+            return RedirectToAction("Employee_details");
         }
 
         // ================= PROFILE =================
@@ -98,7 +98,7 @@ namespace HRMS.Controllers
             if (emp == null || string.IsNullOrWhiteSpace(emp.Name))
             {
                 TempData["success"] = "Please complete your employee profile first.";
-                return RedirectToAction("EmployeeProfile");
+                return RedirectToAction("Employee_details");
             }
 
             // Safety trim (DB column limit)
